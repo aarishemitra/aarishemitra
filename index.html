@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarish eMitra & Computer Services</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * {
+      font-family: 'Baloo 2', 'Noto Sans Devanagari', sans-serif;
+    }
+
+    :root {
+      --saffron: #FF6B00;
+      --saffron-light: #FF8C38;
+      --green: #00843D;
+      --green-light: #00A84F;
+      --navy: #0A2558;
+      --navy-light: #1A3A7A;
+      --gold: #F5C518;
+      --white: #FFFFFF;
+      --off-white: #FFF8F0;
+      --gray: #F4F6FB;
+      --text: #1A1A2E;
+      --text-light: #555577;
+    }
+
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 4px 16px rgba(255, 107, 0, 0.4);
+      }
+
+      50% {
+        box-shadow: 0 4px 32px rgba(255, 107, 0, 0.75);
+      }
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes waFloat {
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1);
+      }
+
+      50% {
+        transform: translateY(-6px) scale(1.05);
+      }
+    }
+
+    .logo-pulse {
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+
+    .bounce-anim {
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    .wa-float-anim {
+      animation: waFloat 3s ease-in-out infinite;
+    }
+
+    .service-card-hover:hover .bar-top {
+      transform: scaleX(1);
+    }
+
+    .bar-top {
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+
+    .slide {
+      opacity: 0;
+      transition: opacity 0.8s ease-in-out;
+    }
+
+    .slide.active {
+      opacity: 1;
+    }
+
+    .dot {
+      transition: background 0.3s;
+    }
+
+    .dot.active {
+      background: white;
+    }
+  </style>
+</head>
+
+<body class="bg-orange-50 text-gray-800">
+
+  <!-- TOPBAR -->
+  <div class="bg-blue-900 text-gray-300 text-xs py-1.5 px-4 md:px-6 flex flex-wrap justify-between items-center gap-2">
+    <span class="text-center">📍 Karnal Sahab Ki Haveli, Udai Mandir, Jodhpur &nbsp;|&nbsp; 📞 8890090933</span>
+    <span class="text-center"><a href="https://sso.rajasthan.gov.in" target="_blank"
+        class="bg-orange-600 text-white px-3 py-1 rounded-full font-bold hover:bg-orange-500 transition inline-block">🔐
+        SSO Login करें</a></span>
+  </div>
+
+  <!-- HEADER -->
+  <header class="bg-gradient-to-r from-blue-900 via-blue-800 to-green-700 text-white py-4 px-4 md:px-8 shadow-lg">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-6">
+      <!-- Logo -->
+      <div class="flex-shrink-0 logo-pulse w-20 h-20 rounded-full overflow-hidden shadow-lg">
+        <img src="images/logo.png" alt="Aarish eMitra Logo" class="w-full h-full object-cover" />
+      </div>
+
+      <!-- Header Text -->
+      <div class="flex-1 text-center md:text-left">
+        <h1 class="text-2xl md:text-3xl font-black leading-tight">
+          Aarish <span class="text-yellow-400">eMitra</span> &amp; Computer Services
+        </h1>
+        <p class="text-sm opacity-85 mt-1">राजस्थान सरकार अधिकृत eMitra सेवा केंद्र | Udai Mandir, Jodhpur</p>
+      </div>
+
+      <!-- WhatsApp Button -->
+      <div class="flex flex-col gap-2">
+        <a href="https://wa.me/918890090933?text=Hello%20Aarish%20eMitra%20apki%20seva%20chahiye" target="_blank"
+          class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-full font-bold flex items-center gap-2 transition transform hover:scale-105">
+          <i class="fab fa-whatsapp text-lg"></i> WhatsApp करें
+        </a>
+        <span class="text-sm opacity-80 text-center">📞 8890090933</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- TRICOLOR STRIPE -->
+  <div class="h-1.5 bg-gradient-to-r from-orange-600 to-orange-600 via-white to-green-700"></div>
+
+  <!-- NAVIGATION -->
+  <nav class="bg-orange-600 sticky top-0 z-50 shadow-md">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center">
+      <a href="#services"
+        class="text-white font-bold text-sm hover:bg-black hover:bg-opacity-15 px-4 py-3 transition flex items-center gap-2">
+        <i class="fas fa-th-large"></i> <span class="hidden sm:inline">सेवाएं</span>
+      </a>
+      <a href="#schemes"
+        class="text-white font-bold text-sm hover:bg-black hover:bg-opacity-15 px-4 py-3 transition flex items-center gap-2">
+        <i class="fas fa-file-alt"></i> <span class="hidden sm:inline">योजनाएं</span>
+      </a>
+      <a href="#facilities"
+        class="text-white font-bold text-sm hover:bg-black hover:bg-opacity-15 px-4 py-3 transition flex items-center gap-2">
+        <i class="fas fa-cogs"></i> <span class="hidden sm:inline">सुविधाएं</span>
+      </a>
+      <a href="#nielit"
+        class="text-white font-bold text-sm hover:bg-black hover:bg-opacity-15 px-4 py-3 transition flex items-center gap-2">
+        <i class="fas fa-graduation-cap"></i> <span class="hidden sm:inline">NIELIT</span>
+      </a>
+      <a href="#about"
+        class="text-white font-bold text-sm hover:bg-blue-800 px-4 py-3 transition ml-auto flex items-center gap-2 bg-blue-900">
+        <i class="fas fa-user"></i> <span class="hidden sm:inline">About Us</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO SLIDER -->
+  <div class="hero-slider relative overflow-hidden h-64 md:h-80 bg-gray-900">
+    <div class="slide absolute inset-0 flex items-center justify-center flex-col text-center p-6 active">
+      <img class="absolute inset-0 w-full h-full object-cover opacity-40" src="images/slide1.png" alt="slide" />
+      <div class="relative z-10">
+        <div class="bounce-anim text-5xl md:text-6xl mb-4">🪪</div>
+        <h2 class="text-white text-2xl md:text-4xl font-black drop-shadow-lg">आधार कार्ड सेवाएं</h2>
+        <p class="text-white text-sm md:text-base mt-2 drop-shadow">नया आधार, अपडेट, सुधार — सब यहाँ होगा</p>
+      </div>
+    </div>
+    <div class="slide absolute inset-0 flex items-center justify-center flex-col text-center p-6">
+      <img class="absolute inset-0 w-full h-full object-cover opacity-40" src="images/slide2.png" alt="slide" />
+      <div class="relative z-10">
+        <div class="bounce-anim text-5xl md:text-6xl mb-4">🏦</div>
+        <h2 class="text-white text-2xl md:text-4xl font-black drop-shadow-lg">जन आधार / राशन कार्ड</h2>
+        <p class="text-white text-sm md:text-base mt-2 drop-shadow">राजस्थान सरकार की सभी सेवाएं एक ही छत के नीचे</p>
+      </div>
+    </div>
+    <div class="slide absolute inset-0 flex items-center justify-center flex-col text-center p-6">
+      <img class="absolute inset-0 w-full h-full object-cover opacity-40" src="images/slide3.png" alt="slide" />
+      <div class="relative z-10">
+        <div class="bounce-anim text-5xl md:text-6xl mb-4">📋</div>
+        <h2 class="text-white text-2xl md:text-4xl font-black drop-shadow-lg">OBC / मूल निवास प्रमाण पत्र</h2>
+        <p class="text-white text-sm md:text-base mt-2 drop-shadow">जाति प्रमाण, मूल निवास, EWS सर्टिफिकेट</p>
+      </div>
+    </div>
+    <div class="slide absolute inset-0 flex items-center justify-center flex-col text-center p-6">
+      <img class="absolute inset-0 w-full h-full object-cover opacity-40" src="images/slide4.png" alt="slide" />
+      <div class="relative z-10">
+        <div class="bounce-anim text-5xl md:text-6xl mb-4">🌾</div>
+        <h2 class="text-white text-2xl md:text-4xl font-black drop-shadow-lg">ग्रामीण एवं बीमा योजनाएं</h2>
+        <p class="text-white text-sm md:text-base mt-2 drop-shadow">PM Kisan, Fasal Bima, Jan Dhan — सब एक जगह</p>
+      </div>
+    </div>
+    <div class="slide absolute inset-0 flex items-center justify-center flex-col text-center p-6">
+      <img class="absolute inset-0 w-full h-full object-cover opacity-40" src="images/slide5.png" alt="slide" />
+      <div class="relative z-10">
+        <div class="bounce-anim text-5xl md:text-6xl mb-4">🎓</div>
+        <h2 class="text-white text-2xl md:text-4xl font-black drop-shadow-lg">NIELIT CCC कोर्स</h2>
+        <p class="text-white text-sm md:text-base mt-2 drop-shadow">सरकारी नौकरी के लिए अनिवार्य कंप्यूटर सर्टिफिकेट</p>
+      </div>
+    </div>
+
+    <!-- Slide Dots -->
+    <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2 z-20">
+      <div class="dot active w-3 h-3 rounded-full bg-white bg-opacity-40 cursor-pointer"></div>
+      <div class="dot w-3 h-3 rounded-full bg-white bg-opacity-40 cursor-pointer"></div>
+      <div class="dot w-3 h-3 rounded-full bg-white bg-opacity-40 cursor-pointer"></div>
+      <div class="dot w-3 h-3 rounded-full bg-white bg-opacity-40 cursor-pointer"></div>
+      <div class="dot w-3 h-3 rounded-full bg-white bg-opacity-40 cursor-pointer"></div>
+    </div>
+  </div>
+
+  <!-- COUNTER SECTION -->
+  <div class="bg-gradient-to-r from-blue-900 to-blue-800 text-white py-8 px-4">
+    <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="text-center py-4 border-r border-white border-opacity-15 last:border-r-0">
+        <span class="counter-num text-3xl md:text-4xl font-black text-yellow-400 block" data-target="5000">0</span>
+        <div class="text-xs md:text-sm opacity-80 mt-2">संतुष्ट ग्राहक</div>
+      </div>
+      <div class="text-center py-4 border-r border-white border-opacity-15 last:border-r-0">
+        <span class="counter-num text-3xl md:text-4xl font-black text-yellow-400 block" data-target="50">0</span>
+        <div class="text-xs md:text-sm opacity-80 mt-2">उपलब्ध सेवाएं</div>
+      </div>
+      <div class="text-center py-4 border-r border-white border-opacity-15 last:border-r-0">
+        <span class="counter-num text-3xl md:text-4xl font-black text-yellow-400 block" data-target="5">0</span>
+        <div class="text-xs md:text-sm opacity-80 mt-2">वर्षों का अनुभव</div>
+      </div>
+      <div class="text-center py-4 border-r border-white border-opacity-15 last:border-r-0">
+        <span class="counter-num text-3xl md:text-4xl font-black text-yellow-400 block" data-target="10">0</span>
+        <div class="text-xs md:text-sm opacity-80 mt-2">कोर्स उपलब्ध</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES SECTION -->
+  <section class="py-16 px-4 md:px-8 bg-orange-50" id="services">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-black text-blue-900 inline-block relative pb-4">
+          🖥️ हमारी eMitra सेवाएं
+          <div class="h-1 bg-orange-600 w-16 mx-auto rounded mt-3"></div>
+        </h2>
+        <p class="text-gray-600 mt-4 text-sm md:text-base">राजस्थान सरकार की सभी आधिकारिक सेवाएं यहाँ उपलब्ध हैं</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div
+          class="service-card-hover bg-white rounded-2xl p-5 text-center shadow-md hover:shadow-xl transition transform hover:-translate-y-1 cursor-pointer relative overflow-hidden">
+          <div class="bar-top absolute top-0 left-0 right-0 h-1 bg-orange-600"></div>
+          <img src="images/svc_aadhar.png" alt="Aadhar" class="w-16 h-16 mx-auto rounded-lg mb-3" />
+          <h3 class="font-bold text-sm text-blue-900">आधार कार्ड</h3>
+          <p class="text-xs text-gray-600 mt-2">नया / अपडेट / सुधार / डाउनलोड</p>
+        </div>
+        <div
+          class="service-card-hover bg-white rounded-2xl p-5 text-center shadow-md hover:shadow-xl transition transform hover:-translate-y-1 cursor-pointer relative overflow-hidden">
+          <div class="bar-top absolute top-0 left-0 right-0 h-1 bg-orange-600"></div>
+          <img src="images/svc_voter.png" alt="Voter ID" class="w-16 h-16 mx-auto rounded-lg mb-3" />
+          <h3 class="font-bold text-sm text-blue-900">Voter ID</h3>
+          <p class="text-xs text-gray-600 mt-2">मतदाता पहचान पत्र बनवाएं</p>
+        </div>
+        <div
+          class="service-card-hover bg-white rounded-2xl p-5 text-center shadow-md hover:shadow-xl transition transform hover:-translate-y-1 cursor-pointer relative overflow-hidden">
+          <div class="bar-top absolute top-0 left-0 right-0 h-1 bg-orange-600"></div>
+          <img src="images/svc_dl.png" alt="DL" class="w-16 h-16 mx-auto rounded-lg mb-3" />
+          <h3 class="font-bold text-sm text-blue-900">Driving License</h3>
+          <p class="text-xs text-gray-600 mt-2">नया लाइसेंस / नवीनीकरण</p>
+        </div>
+        <div
+          class="service-card-hover bg-white rounded-2xl p-5 text-center shadow-md hover:shadow-xl transition transform hover:-translate-y-1 cursor-pointer relative overflow-hidden">
+          <div class="bar-top absolute top-0 left-0 right-0 h-1 bg-orange-600"></div>
+          <img src="images/svc_pan.png" alt="PAN" class="w-16 h-16 mx-auto rounded-lg mb-3" />
+          <h3 class="font-bold text-sm text-blue-900">PAN Card</h3>
+          <p class="text-xs text-gray-600 mt-2">आयकर पहचान पत्र</p>
+        </div>
+        <div
+          class="service-card-hover bg-white rounded-2xl p-5 text-center shadow-md hover:shadow-xl transition transform hover:-translate-y-1 cursor-pointer relative overflow-hidden">
+          <div class="bar-top absolute top-0 left-0 right-0 h-1 bg-orange-600"></div>
+          <img src="images/svc_janaadhar.png" alt="Jan Aadhar" class="w-16 h-16 mx-auto rounded-lg mb-3" />
+          <h3 class="font-bold text-sm text-blue-900">जन आधार</h3>
+          <p class="text-xs text-gray-600 mt-2">परिवार पहचान पत्र</p>
+        </div>
+        <div
+          class="service-card-hover bg-white rounded-2xl p-5 text-center shadow-md hover:shadow-xl transition transform hover:-translate-y-1 cursor-pointer relative overflow-hidden">
+          <div class="bar-top absolute top-0 left-0 right-0 h-1 bg-orange-600"></div>
+          <img src="images/svc_ration.png" alt="Ration" class="w-16 h-16 mx-auto rounded-lg mb-3" />
+          <h3 class="font-bold text-sm text-blue-900">राशन कार्ड</h3>
+          <p class="text-xs text-gray-600 mt-2">BPL/APL राशन कार्ड सेवा</p>
+        </div>
+        <div
+          class="service-card-hover bg-white rounded-2xl p-5 text-center shadow-md hover:shadow-xl transition transform hover:-translate-y-1 cursor-pointer relative overflow-hidden">
+          <div class="bar-top absolute top-0 left-0 right-0 h-1 bg-orange-600"></div>
+          <img src="images/svc_obc.png" alt="OBC" class="w-16 h-16 mx-auto rounded-lg mb-3" />
+          <h3 class="font-bold text-sm text-blue-900">OBC प्रमाण पत्र</h3>
+          <p class="text-xs text-gray-600 mt-2">जाति प्रमाण पत्र बनवाएं</p>
+        </div>
+        <div
+          class="service-card-hover bg-white rounded-2xl p-5 text-center shadow-md hover:shadow-xl transition transform hover:-translate-y-1 cursor-pointer relative overflow-hidden">
+          <div class="bar-top absolute top-0 left-0 right-0 h-1 bg-orange-600"></div>
+          <img src="images/svc_mool.png" alt="Mool Nivas" class="w-16 h-16 mx-auto rounded-lg mb-3" />
+          <h3 class="font-bold text-sm text-blue-900">मूल निवास</h3>
+          <p class="text-xs text-gray-600 mt-2">Domicile Certificate</p>
+        </div>
+        <div
+          class="service-card-hover bg-white rounded-2xl p-5 text-center shadow-md hover:shadow-xl transition transform hover:-translate-y-1 cursor-pointer relative overflow-hidden">
+          <div class="bar-top absolute top-0 left-0 right-0 h-1 bg-orange-600"></div>
+          <img src="images/svc_eshram.png" alt="eShram" class="w-16 h-16 mx-auto rounded-lg mb-3" />
+          <h3 class="font-bold text-sm text-blue-900">ई-श्रम कार्ड</h3>
+          <p class="text-xs text-gray-600 mt-2">असंगठित श्रमिक पंजीयन</p>
+        </div>
+        <div
+          class="service-card-hover bg-white rounded-2xl p-5 text-center shadow-md hover:shadow-xl transition transform hover:-translate-y-1 cursor-pointer relative overflow-hidden">
+          <div class="bar-top absolute top-0 left-0 right-0 h-1 bg-orange-600"></div>
+          <span class="text-4xl block mb-3">💰</span>
+          <h3 class="font-bold text-sm text-blue-900">आय प्रमाण पत्र</h3>
+          <p class="text-xs text-gray-600 mt-2">Income Certificate</p>
+        </div>
+        <div
+          class="service-card-hover bg-white rounded-2xl p-5 text-center shadow-md hover:shadow-xl transition transform hover:-translate-y-1 cursor-pointer relative overflow-hidden">
+          <div class="bar-top absolute top-0 left-0 right-0 h-1 bg-orange-600"></div>
+          <span class="text-4xl block mb-3">🏥</span>
+          <h3 class="font-bold text-sm text-blue-900">जन्म / मृत्यु</h3>
+          <p class="text-xs text-gray-600 mt-2">Birth &amp; Death Certificate</p>
+        </div>
+        <div
+          class="service-card-hover bg-white rounded-2xl p-5 text-center shadow-md hover:shadow-xl transition transform hover:-translate-y-1 cursor-pointer relative overflow-hidden">
+          <div class="bar-top absolute top-0 left-0 right-0 h-1 bg-orange-600"></div>
+          <span class="text-4xl block mb-3">📚</span>
+          <h3 class="font-bold text-sm text-blue-900">छात्रवृत्ति</h3>
+          <p class="text-xs text-gray-600 mt-2">Scholarship Form भरवाएं</p>
+        </div>
+        <div
+          class="service-card-hover bg-white rounded-2xl p-5 text-center shadow-md hover:shadow-xl transition transform hover:-translate-y-1 cursor-pointer relative overflow-hidden">
+          <div class="bar-top absolute top-0 left-0 right-0 h-1 bg-orange-600"></div>
+          <span class="text-4xl block mb-3">💡</span>
+          <h3 class="font-bold text-sm text-blue-900">बिजली बिल</h3>
+          <p class="text-xs text-gray-600 mt-2">Electricity Bill Payment</p>
+        </div>
+        <div
+          class="service-card-hover bg-white rounded-2xl p-5 text-center shadow-md hover:shadow-xl transition transform hover:-translate-y-1 cursor-pointer relative overflow-hidden">
+          <div class="bar-top absolute top-0 left-0 right-0 h-1 bg-orange-600"></div>
+          <span class="text-4xl block mb-3">💧</span>
+          <h3 class="font-bold text-sm text-blue-900">पानी बिल</h3>
+          <p class="text-xs text-gray-600 mt-2">Water Bill Payment</p>
+        </div>
+        <div
+          class="service-card-hover bg-white rounded-2xl p-5 text-center shadow-md hover:shadow-xl transition transform hover:-translate-y-1 cursor-pointer relative overflow-hidden">
+          <div class="bar-top absolute top-0 left-0 right-0 h-1 bg-orange-600"></div>
+          <img src="images/svc_any.png" alt="Any Seva" class="w-16 h-16 mx-auto rounded-lg mb-3" />
+          <h3 class="font-bold text-sm text-blue-900">कोई भी सेवा</h3>
+          <p class="text-xs text-gray-600 mt-2">Any eMitra Service</p>
+        </div>
+        <div
+          class="service-card-hover bg-white rounded-2xl p-5 text-center shadow-md hover:shadow-xl transition transform hover:-translate-y-1 cursor-pointer relative overflow-hidden">
+          <div class="bar-top absolute top-0 left-0 right-0 h-1 bg-orange-600"></div>
+          <span class="text-4xl block mb-3">🏛️</span>
+          <h3 class="font-bold text-sm text-blue-900">EWS Certificate</h3>
+          <p class="text-xs text-gray-600 mt-2">आर्थिक कमजोर वर्ग प्रमाण</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEMES SECTION -->
+  <section class="py-16 px-4 md:px-8 bg-blue-50" id="schemes">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-black text-blue-900 inline-block relative pb-4">
+          🌾 सरकारी योजनाएं एवं बीमा
+          <div class="h-1 bg-orange-600 w-16 mx-auto rounded mt-3"></div>
+        </h2>
+        <p class="text-gray-600 mt-4 text-sm md:text-base">ग्रामीण, शहरी एवं महिला योजनाओं की जानकारी व पंजीयन</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div
+          class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition transform hover:-translate-y-1">
+          <img class="w-full h-32 object-cover" src="images/yoj_pmkisan.png" alt="PM Kisan" />
+          <div class="p-5 border-l-4 border-green-700">
+            <span class="inline-block bg-green-700 text-white text-xs px-3 py-1 rounded-full font-bold mb-3">ग्रामीण
+              योजना</span>
+            <h3 class="font-bold text-blue-900 mb-2">PM Kisan Samman Nidhi</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">किसानों को ₹6000/वर्ष की सहायता राशि। रजिस्ट्रेशन एवं
+              स्टेटस यहाँ।</p>
+          </div>
+        </div>
+        <div
+          class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition transform hover:-translate-y-1">
+          <img class="w-full h-32 object-cover" src="images/yoj_fasalbima.png" alt="Fasal Bima" />
+          <div class="p-5 border-l-4 border-orange-600">
+            <span class="inline-block bg-orange-600 text-white text-xs px-3 py-1 rounded-full font-bold mb-3">बीमा
+              योजना</span>
+            <h3 class="font-bold text-blue-900 mb-2">PM Fasal Bima Yojana</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">फसल बर्बादी पर मुआवजा। किसानों के लिए बेहतरीन बीमा योजना।
+            </p>
+          </div>
+        </div>
+        <div
+          class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition transform hover:-translate-y-1">
+          <img class="w-full h-32 object-cover" src="images/yoj_jandhan.png" alt="Jan Dhan" />
+          <div class="p-5 border-l-4 border-green-700">
+            <span class="inline-block bg-green-700 text-white text-xs px-3 py-1 rounded-full font-bold mb-3">ग्रामीण
+              योजना</span>
+            <h3 class="font-bold text-blue-900 mb-2">MNREGA / नरेगा</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">100 दिन रोजगार की गारंटी। जॉब कार्ड पंजीयन यहाँ।</p>
+          </div>
+        </div>
+        <div
+          class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition transform hover:-translate-y-1">
+          <img class="w-full h-32 object-cover" src="images/yoj_chiranjeevi.png" alt="Chiranjeevi" />
+          <div class="p-5 border-l-4 border-orange-600">
+            <span class="inline-block bg-orange-600 text-white text-xs px-3 py-1 rounded-full font-bold mb-3">बीमा
+              योजना</span>
+            <h3 class="font-bold text-blue-900 mb-2">Chiranjeevi Swasthya Bima</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">₹25 लाख तक का स्वास्थ्य बीमा। हर परिवार के लिए।</p>
+          </div>
+        </div>
+        <div
+          class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition transform hover:-translate-y-1">
+          <img class="w-full h-32 object-cover" src="images/yoj_kcc.png" alt="KCC" />
+          <div class="p-5 border-l-4 border-green-700">
+            <span class="inline-block bg-green-700 text-white text-xs px-3 py-1 rounded-full font-bold mb-3">क्रेडिट
+              कार्ड</span>
+            <h3 class="font-bold text-blue-900 mb-2">Kisan Credit Card (KCC)</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">किसानों को खेती के लिए आसान ऋण। आवेदन यहाँ करें।</p>
+          </div>
+        </div>
+        <div
+          class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition transform hover:-translate-y-1">
+          <img class="w-full h-32 object-cover" src="images/yoj_awas.png" alt="Awas" />
+          <div class="p-5 border-l-4 border-orange-600">
+            <span class="inline-block bg-orange-600 text-white text-xs px-3 py-1 rounded-full font-bold mb-3">ग्रामीण
+              योजना</span>
+            <h3 class="font-bold text-blue-900 mb-2">Indira Awas Yojana (PMAY)</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">ग्रामीण एवं शहरी गरीबों के लिए पक्का मकान।</p>
+          </div>
+        </div>
+        <div
+          class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition transform hover:-translate-y-1">
+          <div class="p-5 border-l-4 border-green-700">
+            <span class="inline-block bg-green-700 text-white text-xs px-3 py-1 rounded-full font-bold mb-3">ग्रामीण
+              योजना</span>
+            <h3 class="font-bold text-blue-900 mb-2">उज्ज्वला योजना</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">BPL परिवारों को मुफ्त LPG कनेक्शन। पंजीयन यहाँ।</p>
+          </div>
+        </div>
+        <div
+          class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition transform hover:-translate-y-1">
+          <img class="w-full h-32 object-cover" src="images/yoj_pension.png" alt="Pension" />
+          <div class="p-5 border-l-4 border-orange-600">
+            <span class="inline-block bg-orange-600 text-white text-xs px-3 py-1 rounded-full font-bold mb-3">वृद्ध
+              योजना</span>
+            <h3 class="font-bold text-blue-900 mb-2">वृद्धावस्था पेंशन</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">राजस्थान सरकार की पेंशन योजना। ऑनलाइन आवेदन।</p>
+          </div>
+        </div>
+        <div
+          class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition transform hover:-translate-y-1">
+          <div class="p-5 border-l-4 border-orange-600">
+            <span class="inline-block bg-orange-600 text-white text-xs px-3 py-1 rounded-full font-bold mb-3">बीमा
+              योजना</span>
+            <h3 class="font-bold text-blue-900 mb-2">PM Jeevan Jyoti Bima</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">₹330/वर्ष में ₹2 लाख का जीवन बीमा। सभी के लिए उपलब्ध।</p>
+          </div>
+        </div>
+        <div
+          class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition transform hover:-translate-y-1">
+          <div class="p-5 border-l-4 border-orange-600">
+            <span class="inline-block bg-orange-600 text-white text-xs px-3 py-1 rounded-full font-bold mb-3">बीमा
+              योजना</span>
+            <h3 class="font-bold text-blue-900 mb-2">PM Suraksha Bima</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">₹12/वर्ष में ₹2 लाख दुर्घटना बीमा। तुरंत रजिस्ट्रेशन।</p>
+          </div>
+        </div>
+        <div
+          class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition transform hover:-translate-y-1">
+          <div class="p-5 border-l-4 border-green-700">
+            <span class="inline-block bg-green-700 text-white text-xs px-3 py-1 rounded-full font-bold mb-3">महिला
+              योजना</span>
+            <h3 class="font-bold text-blue-900 mb-2">Mukhyamantri Rajshri Yojana</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">बेटी के जन्म से शिक्षा तक ₹50,000 की सहायता।</p>
+          </div>
+        </div>
+        <div
+          class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition transform hover:-translate-y-1">
+          <div class="p-5 border-l-4 border-green-700">
+            <span class="inline-block bg-green-700 text-white text-xs px-3 py-1 rounded-full font-bold mb-3">क्रेडिट
+              कार्ड</span>
+            <h3 class="font-bold text-blue-900 mb-2">PM SVANidhi Yojana</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">रेहड़ी-पटरी वालों के लिए ₹10,000 तक लोन।</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACILITIES SECTION -->
+  <section class="py-16 px-4 md:px-8 bg-orange-50" id="facilities">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-black text-blue-900 inline-block relative pb-4">
+          ⚙️ eMitra सुविधाएं
+          <div class="h-1 bg-orange-600 w-16 mx-auto rounded mt-3"></div>
+        </h2>
+        <p class="text-gray-600 mt-4 text-sm md:text-base">हमारे केंद्र पर उपलब्ध विशेष सुविधाएं</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div
+          class="bg-gradient-to-br from-blue-900 to-blue-800 text-white rounded-xl p-6 hover:shadow-xl transition transform hover:-translate-y-1">
+          <div class="text-3xl mb-3">⚡</div>
+          <h3 class="font-bold text-lg mb-2">त्वरित सेवा</h3>
+          <p class="text-sm opacity-90 leading-relaxed">आपका काम तुरंत और सटीक तरीके से पूरा किया जाएगा।</p>
+        </div>
+        <div
+          class="bg-gradient-to-br from-blue-900 to-blue-800 text-white rounded-xl p-6 hover:shadow-xl transition transform hover:-translate-y-1">
+          <div class="text-3xl mb-3">🔐</div>
+          <h3 class="font-bold text-lg mb-2">SSO Login सहायता</h3>
+          <p class="text-sm opacity-90 leading-relaxed">राजस्थान SSO ID बनाने से लेकर लॉगिन तक पूरी मदद।</p>
+        </div>
+        <div
+          class="bg-gradient-to-br from-blue-900 to-blue-800 text-white rounded-xl p-6 hover:shadow-xl transition transform hover:-translate-y-1">
+          <div class="text-3xl mb-3">📱</div>
+          <h3 class="font-bold text-lg mb-2">ऑनलाइन भुगतान</h3>
+          <p class="text-sm opacity-90 leading-relaxed">UPI, Net Banking, Cash — सभी माध्यम से भुगतान।</p>
+        </div>
+        <div
+          class="bg-gradient-to-br from-blue-900 to-blue-800 text-white rounded-xl p-6 hover:shadow-xl transition transform hover:-translate-y-1">
+          <div class="text-3xl mb-3">🖨️</div>
+          <h3 class="font-bold text-lg mb-2">प्रिंटिंग सुविधा</h3>
+          <p class="text-sm opacity-90 leading-relaxed">दस्तावेज प्रिंट, लैमिनेशन, फोटोकॉपी उपलब्ध।</p>
+        </div>
+        <div
+          class="bg-gradient-to-br from-blue-900 to-blue-800 text-white rounded-xl p-6 hover:shadow-xl transition transform hover:-translate-y-1">
+          <div class="text-3xl mb-3">📡</div>
+          <h3 class="font-bold text-lg mb-2">हाई-स्पीड इंटरनेट</h3>
+          <p class="text-sm opacity-90 leading-relaxed">तेज़ नेट कनेक्शन से बिना देरी काम होगा।</p>
+        </div>
+        <div
+          class="bg-gradient-to-br from-blue-900 to-blue-800 text-white rounded-xl p-6 hover:shadow-xl transition transform hover:-translate-y-1">
+          <div class="text-3xl mb-3">📊</div>
+          <h3 class="font-bold text-lg mb-2">स्टेटस ट्रैकिंग</h3>
+          <p class="text-sm opacity-90 leading-relaxed">आवेदन की लाइव स्थिति यहीं देखें।</p>
+        </div>
+        <div
+          class="bg-gradient-to-br from-blue-900 to-blue-800 text-white rounded-xl p-6 hover:shadow-xl transition transform hover:-translate-y-1">
+          <div class="text-3xl mb-3">🕐</div>
+          <h3 class="font-bold text-lg mb-2">समय पर सेवा</h3>
+          <p class="text-sm opacity-90 leading-relaxed">सुबह 9 बजे से शाम 7 बजे तक सेवा उपलब्ध।</p>
+        </div>
+        <div
+          class="bg-gradient-to-br from-blue-900 to-blue-800 text-white rounded-xl p-6 hover:shadow-xl transition transform hover:-translate-y-1">
+          <div class="text-3xl mb-3">🎓</div>
+          <h3 class="font-bold text-lg mb-2">कंप्यूटर कोर्स</h3>
+          <p class="text-sm opacity-90 leading-relaxed">RSCIT, CCC, Tally, MS Office — सर्टिफाइड कोर्स।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NIELIT SECTION -->
+  <section class="py-16 px-4 md:px-8 bg-gradient-to-br from-blue-100 to-green-100" id="nielit">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-black text-blue-900 inline-block relative pb-4">
+          🎓 NIELIT CCC (CABA) कोर्स
+          <div class="h-1 bg-orange-600 w-16 mx-auto rounded mt-3"></div>
+        </h2>
+        <p class="text-gray-600 mt-4 text-sm md:text-base">सरकारी नौकरी के लिए अनिवार्य कंप्यूटर प्रमाण पत्र</p>
+      </div>
+
+      <div class="bg-white rounded-2xl overflow-hidden shadow-xl">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-blue-900 to-green-700 text-white p-8">
+          <div class="flex flex-col md:flex-row items-center gap-6">
+            <div class="text-5xl">🏫</div>
+            <div>
+              <h3 class="text-2xl md:text-3xl font-black">NIELIT — Course on Computer Basics (CCC/CABA)</h3>
+              <p class="opacity-85 mt-2">National Institute of Electronics &amp; Information Technology | Chandigarh</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Body -->
+        <div class="p-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div class="bg-blue-50 rounded-lg p-6">
+              <h4 class="font-bold text-blue-900 mb-3 text-lg">📌 कोर्स विवरण</h4>
+              <p class="text-sm text-gray-700 leading-relaxed">CCC एक सरकारी मान्यता प्राप्त कंप्यूटर सर्टिफिकेट कोर्स
+                है जो NIELIT द्वारा आयोजित किया जाता है। यह राजस्थान सहित अनेक राज्यों में सरकारी भर्तियों के लिए
+                अनिवार्य है।</p>
+            </div>
+            <div class="bg-blue-50 rounded-lg p-6">
+              <h4 class="font-bold text-blue-900 mb-3 text-lg">📅 अवधि एवं परीक्षा</h4>
+              <p class="text-sm text-gray-700 leading-relaxed">
+                <strong>कोर्स अवधि:</strong> 80 घंटे (3 माह)<br />
+                <strong>परीक्षा:</strong> ऑनलाइन MCQ (100 प्रश्न)<br />
+                <strong>पास मार्क्स:</strong> 50%<br />
+                <strong>Grade:</strong> S, A, B, C (Pass), F (Fail)<br />
+                <strong>फीस:</strong> ₹590
+              </p>
+            </div>
+            <div class="bg-blue-50 rounded-lg p-6">
+              <h4 class="font-bold text-blue-900 mb-3 text-lg">✅ कौन कर सकता है?</h4>
+              <p class="text-sm text-gray-700 leading-relaxed">कक्षा 10 पास कोई भी विद्यार्थी। सरकारी नौकरी, बैंकिंग,
+                पोस्ट ऑफिस, रेलवे आदि में उपयोगी।</p>
+            </div>
+            <div class="bg-blue-50 rounded-lg p-6">
+              <h4 class="font-bold text-blue-900 mb-3 text-lg">🏆 लाभ</h4>
+              <p class="text-sm text-gray-700 leading-relaxed">NIELIT प्रमाणित। राष्ट्रीय स्तर पर मान्य। DigiLocker में
+                डिजिटल सर्टिफिकेट।</p>
+            </div>
+          </div>
+
+          <div class="border-t pt-8">
+            <h4 class="font-bold text-blue-900 mb-4 text-lg">📖 CCC / CABA सिलेबस</h4>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+              <div
+                class="bg-gradient-to-br from-white to-blue-50 border border-blue-200 rounded-lg p-3 flex items-center gap-2 font-bold text-sm text-blue-900">
+                <span>💻</span> Introduction to Computer
+              </div>
+              <div
+                class="bg-gradient-to-br from-white to-blue-50 border border-blue-200 rounded-lg p-3 flex items-center gap-2 font-bold text-sm text-blue-900">
+                <span>🪟</span> Operating System
+              </div>
+              <div
+                class="bg-gradient-to-br from-white to-blue-50 border border-blue-200 rounded-lg p-3 flex items-center gap-2 font-bold text-sm text-blue-900">
+                <span>📝</span> MS Word
+              </div>
+              <div
+                class="bg-gradient-to-br from-white to-blue-50 border border-blue-200 rounded-lg p-3 flex items-center gap-2 font-bold text-sm text-blue-900">
+                <span>📊</span> MS Excel
+              </div>
+              <div
+                class="bg-gradient-to-br from-white to-blue-50 border border-blue-200 rounded-lg p-3 flex items-center gap-2 font-bold text-sm text-blue-900">
+                <span>📽️</span> MS PowerPoint
+              </div>
+              <div
+                class="bg-gradient-to-br from-white to-blue-50 border border-blue-200 rounded-lg p-3 flex items-center gap-2 font-bold text-sm text-blue-900">
+                <span>🌐</span> Internet &amp; WWW
+              </div>
+              <div
+                class="bg-gradient-to-br from-white to-blue-50 border border-blue-200 rounded-lg p-3 flex items-center gap-2 font-bold text-sm text-blue-900">
+                <span>📧</span> Email Communication
+              </div>
+              <div
+                class="bg-gradient-to-br from-white to-blue-50 border border-blue-200 rounded-lg p-3 flex items-center gap-2 font-bold text-sm text-blue-900">
+                <span>💬</span> Instant Messaging
+              </div>
+              <div
+                class="bg-gradient-to-br from-white to-blue-50 border border-blue-200 rounded-lg p-3 flex items-center gap-2 font-bold text-sm text-blue-900">
+                <span>🏦</span> Digital Financial
+              </div>
+              <div
+                class="bg-gradient-to-br from-white to-blue-50 border border-blue-200 rounded-lg p-3 flex items-center gap-2 font-bold text-sm text-blue-900">
+                <span>🔒</span> Cyber Security
+              </div>
+              <div
+                class="bg-gradient-to-br from-white to-blue-50 border border-blue-200 rounded-lg p-3 flex items-center gap-2 font-bold text-sm text-blue-900">
+                <span>☁️</span> Overview of Cloud
+              </div>
+              <div
+                class="bg-gradient-to-br from-white to-blue-50 border border-blue-200 rounded-lg p-3 flex items-center gap-2 font-bold text-sm text-blue-900">
+                <span>🏛️</span> e-Governance
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section class="py-16 px-4 md:px-8 bg-orange-50" id="about">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-black text-blue-900 inline-block relative pb-4">
+          🏢 About Aarish eMitra
+          <div class="h-1 bg-orange-600 w-16 mx-auto rounded mt-3"></div>
+        </h2>
+        <p class="text-gray-600 mt-4 text-sm md:text-base">हमारे बारे में जानें - हमारी टीम, सेवाएं और पता</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-12">
+        <div class="bg-white rounded-2xl p-6 shadow-md border-t-4 border-orange-600">
+          <h3 class="text-lg font-black text-blue-900 mb-3 flex items-center gap-2">🏛️ eMitra क्या है?</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">eMitra राजस्थान सरकार की एकीकृत सेवा वितरण प्रणाली है। इसके माध्यम से आम नागरिक सरकारी विभागों की 400+ सेवाएं एक ही केंद्र पर प्राप्त कर सकते हैं।</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-md border-t-4 border-green-600">
+          <h3 class="text-lg font-black text-blue-900 mb-3 flex items-center gap-2">✅ हमें क्यों चुनें?</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">Aarish eMitra एक सरकारी अधिकृत केंद्र है। 5+ वर्षों से Jodhpur क्षेत्र में तेज सेवा, उचित शुल्क और पारदर्शिता के साथ कार्य कर रहे हैं।</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-md border-t-4 border-blue-900">
+          <h3 class="text-lg font-black text-blue-900 mb-3 flex items-center gap-2">🕐 समय एवं शुल्क</h3>
+          <p class="text-sm text-gray-600 leading-relaxed"><strong>सोम-शनि:</strong> 9 AM - 7 PM<br /><strong>रविवार:</strong> 10 AM - 2 PM<br /><strong>शुल्क:</strong> सरकारी निर्धारित दर<br /><strong>संपर्क:</strong> 8890090933</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-[300px_1fr] mb-12">
+        <div class="bg-gradient-to-br from-blue-900 to-green-700 p-8 text-white text-center flex flex-col items-center gap-4">
+          <div class="w-40 h-40 rounded-full border-4 border-yellow-400 overflow-hidden shadow-lg bg-blue-800">
+            <img src="images/owner_placeholder.png" alt="Ruwed Khan Photo" class="w-full h-full object-cover" />
+          </div>
+          <div>
+            <h3 class="text-2xl font-black">Ruwed Khan</h3>
+            <p class="text-sm opacity-80">Computer Instructor &amp; eMitra Operator</p>
+          </div>
+          <div class="w-full space-y-2 text-sm">
+            <div class="bg-white bg-opacity-10 border border-white border-opacity-20 rounded-lg px-3 py-2">🎓 BCA · MCA · PGDCA</div>
+            <div class="bg-white bg-opacity-10 border border-white border-opacity-20 rounded-lg px-3 py-2">🏅 RSCIT Certified</div>
+            <div class="bg-white bg-opacity-10 border border-white border-opacity-20 rounded-lg px-3 py-2">🏫 NIELIT Faculty, Chandigarh</div>
+            <div class="bg-white bg-opacity-10 border border-white border-opacity-20 rounded-lg px-3 py-2">⏳ 5+ Years Experience</div>
+          </div>
+        </div>
+
+        <div class="p-6 md:p-8">
+          <h3 class="text-xl font-black text-blue-900 mb-5">शैक्षणिक योग्यताएं</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <div class="bg-gray-50 rounded-xl p-4 border-l-4 border-orange-600">
+              <h4 class="font-bold text-blue-900">🎓 BCA</h4>
+              <p class="text-xs text-gray-600 mt-1">Bachelor of Computer Applications</p>
+            </div>
+            <div class="bg-gray-50 rounded-xl p-4 border-l-4 border-orange-600">
+              <h4 class="font-bold text-blue-900">🎓 MCA</h4>
+              <p class="text-xs text-gray-600 mt-1">Master of Computer Applications</p>
+            </div>
+            <div class="bg-gray-50 rounded-xl p-4 border-l-4 border-orange-600">
+              <h4 class="font-bold text-blue-900">📜 PGDCA</h4>
+              <p class="text-xs text-gray-600 mt-1">Post Graduate Diploma in Computer Applications</p>
+            </div>
+            <div class="bg-gray-50 rounded-xl p-4 border-l-4 border-orange-600">
+              <h4 class="font-bold text-blue-900">🏅 RSCIT</h4>
+              <p class="text-xs text-gray-600 mt-1">Rajasthan State Certificate in IT (VMOU)</p>
+            </div>
+          </div>
+
+          <div class="space-y-4 mb-5">
+            <div>
+              <div class="flex justify-between text-sm text-gray-600 mb-1"><span>eMitra Operations</span><span>95%</span></div>
+              <div class="h-2 rounded-full bg-gray-200 overflow-hidden"><div class="h-full w-[95%] bg-gradient-to-r from-orange-600 to-yellow-400"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm text-gray-600 mb-1"><span>Computer Training / Teaching</span><span>90%</span></div>
+              <div class="h-2 rounded-full bg-gray-200 overflow-hidden"><div class="h-full w-[90%] bg-gradient-to-r from-orange-600 to-yellow-400"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm text-gray-600 mb-1"><span>Government Schemes Knowledge</span><span>88%</span></div>
+              <div class="h-2 rounded-full bg-gray-200 overflow-hidden"><div class="h-full w-[88%] bg-gradient-to-r from-orange-600 to-yellow-400"></div></div>
+            </div>
+          </div>
+
+          <p class="text-sm text-gray-600 leading-relaxed">Ruwed Khan एक अनुभवी कंप्यूटर प्रशिक्षक हैं जो <strong>5+ वर्षों</strong> से कंप्यूटर शिक्षा एवं eMitra सेवाओं में कार्यरत हैं। वे NIELIT Chandigarh के Faculty Member हैं और CCC, RSCIT, Tally जैसे कोर्स कराते हैं। उनका लक्ष्य आम नागरिकों तक डिजिटल सेवाएं आसानी से पहुंचाना है।</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-12" id="contact">
+        <div class="bg-white rounded-2xl p-6 text-center shadow-md hover:shadow-xl transition">
+          <div class="text-4xl mb-3">📱</div>
+          <h4 class="font-black text-blue-900 mb-2">Mobile / WhatsApp</h4>
+          <a href="tel:8890090933" class="text-gray-600 hover:text-orange-600 block">8890090933</a>
+          <a href="https://wa.me/918890090933?text=Hello%20Aarish%20eMitra%20apki%20seva%20chahiye" target="_blank"
+            class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-5 py-2 rounded-full font-bold text-sm mt-3 transition">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+          </a>
+        </div>
+        <div class="bg-white rounded-2xl p-6 text-center shadow-md hover:shadow-xl transition">
+          <div class="text-4xl mb-3">📍</div>
+          <h4 class="font-black text-blue-900 mb-2">पता (Address)</h4>
+          <p class="text-sm text-gray-600">Karnal Sahab Ki Haveli,<br />Udai Mandir Road, Jodhpur<br />Rajasthan - 342001</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 text-center shadow-md hover:shadow-xl transition">
+          <div class="text-4xl mb-3">🕐</div>
+          <h4 class="font-black text-blue-900 mb-2">खुलने का समय</h4>
+          <p class="text-sm text-gray-600">सोम-शनि: 9:00 AM - 7:00 PM<br />रविवार: 10:00 AM - 2:00 PM</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 text-center shadow-md hover:shadow-xl transition">
+          <div class="text-4xl mb-3">🔐</div>
+          <h4 class="font-black text-blue-900 mb-2">SSO Login</h4>
+          <p class="text-sm text-gray-600 mb-3">eMitra सेवाओं के लिए</p>
+          <a href="https://sso.rajasthan.gov.in" target="_blank" class="font-bold text-orange-600 hover:text-blue-900">SSO Login करें</a>
+        </div>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden shadow-xl">
+        <iframe class="w-full h-80 border-0 block"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3578.0!2d73.0243!3d26.2389!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39418c4de5a3f3f3%3A0x0!2sUdai+Mandir%2C+Jodhpur%2C+Rajasthan!5e0!3m2!1sen!2sin!4v1"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="bg-blue-900 text-white px-6 py-4 text-sm flex items-center gap-3">
+          <i class="fas fa-map-marker-alt text-yellow-400 text-lg"></i>
+          <span><strong>Aarish eMitra &amp; Computer Services</strong> - Karnal Sahab Ki Haveli, Udai Mandir Road, Jodhpur, Rajasthan 342001</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-blue-900 text-gray-300 py-12 px-4 md:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+        <div>
+          <h4 class="text-yellow-400 font-bold text-lg mb-4 pb-2 border-b border-gray-600">🖥️ Aarish eMitra</h4>
+          <p class="text-sm opacity-80 mb-4 leading-relaxed">राजस्थान सरकार अधिकृत eMitra सेवा केंद्र। सभी सरकारी सेवाएं
+            एक छत के नीचे।</p>
+          <a href="https://wa.me/918890090933?text=Hello%20Aarish%20eMitra%20apki%20seva%20chahiye" target="_blank"
+            class="text-sm hover:text-yellow-400 transition block">📱 8890090933 (WhatsApp)</a>
+        </div>
+        <div>
+          <h4 class="text-yellow-400 font-bold text-lg mb-4 pb-2 border-b border-gray-600">📋 मुख्य सेवाएं</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#services" class="hover:text-yellow-400 transition">आधार / PAN / Voter ID</a></li>
+            <li><a href="#services" class="hover:text-yellow-400 transition">OBC / मूल निवास</a></li>
+            <li><a href="#services" class="hover:text-yellow-400 transition">राशन / जन आधार कार्ड</a></li>
+            <li><a href="#services" class="hover:text-yellow-400 transition">ई-श्रम कार्ड</a></li>
+            <li><a href="#services" class="hover:text-yellow-400 transition">बिल पेमेंट</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-yellow-400 font-bold text-lg mb-4 pb-2 border-b border-gray-600">🌾 योजनाएं</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#schemes" class="hover:text-yellow-400 transition">PM Kisan</a></li>
+            <li><a href="#schemes" class="hover:text-yellow-400 transition">Chiranjeevi Bima</a></li>
+            <li><a href="#schemes" class="hover:text-yellow-400 transition">Fasal Bima</a></li>
+            <li><a href="#schemes" class="hover:text-yellow-400 transition">Kisan Credit Card</a></li>
+            <li><a href="#schemes" class="hover:text-yellow-400 transition">वृद्धावस्था पेंशन</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-yellow-400 font-bold text-lg mb-4 pb-2 border-b border-gray-600">🔗 उपयोगी लिंक</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="https://sso.rajasthan.gov.in" target="_blank" class="hover:text-yellow-400 transition">SSO
+                Login</a></li>
+            <li><a href="https://emitra.rajasthan.gov.in" target="_blank"
+                class="hover:text-yellow-400 transition">eMitra Portal</a></li>
+            <li><a href="https://student.nielit.gov.in" target="_blank" class="hover:text-yellow-400 transition">NIELIT
+                Portal</a></li>
+            <li><a href="#about" class="hover:text-yellow-400 transition">About Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-700 pt-6 text-center text-xs">
+        <p class="opacity-60 mb-2">© 2024 Aarish eMitra &amp; Computer Services, Jodhpur | Rajasthan</p>
+        <div
+          class="inline-flex items-center gap-2 bg-yellow-400 bg-opacity-10 border border-yellow-400 border-opacity-30 px-4 py-2 rounded-full text-yellow-400">
+          💻 Developed by: Ruwed Khan | Faculty NIELIT Chandigarh
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float Button -->
+  <a href="https://wa.me/918890090933?text=Hello%20Aarish%20eMitra%20apki%20seva%20chahiye" target="_blank"
+    class="wa-float-anim fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl shadow-lg hover:bg-green-600 transition">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script>
+    // Slider functionality
+    let cur = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+
+    function showSlide(n) {
+      slides[cur].classList.remove('active');
+      dots[cur].classList.remove('active');
+      cur = (n + slides.length) % slides.length;
+      slides[cur].classList.add('active');
+      dots[cur].classList.add('active');
+    }
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => showSlide(i));
+    });
+
+    setInterval(() => showSlide(cur + 1), 5000);
+
+    // Counter animation
+    function animateCounter(el, target) {
+      let current = 0;
+      const step = Math.ceil(target / 60);
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        el.textContent = current.toLocaleString('en-IN') + '+';
+      }, 30);
+    }
+
+    const counterObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          document.querySelectorAll('.counter-num').forEach(el => {
+            animateCounter(el, +el.dataset.target);
+          });
+        }
+      });
+    }, { threshold: 0.5 });
+
+    counterObserver.observe(document.querySelector('.bg-gradient-to-r.from-blue-900.to-blue-800'));
+  </script>
+
+</body>
+
+</html>
