@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us — Aarish eMitra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --saffron:#FF6B00; --saffron-light:#FF8C38;
+      --green:#00843D; --navy:#0A2558; --navy-light:#1A3A7A;
+      --gold:#F5C518; --white:#FFFFFF; --off-white:#FFF8F0;
+      --gray:#F4F6FB; --text:#1A1A2E; --text-light:#555577;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;} html{scroll-behavior:smooth;}
+    body{font-family:'Baloo 2','Noto Sans Devanagari',sans-serif;background:var(--off-white);color:var(--text);overflow-x:hidden;}
+
+    .topbar{background:var(--navy);color:#ccd;font-size:.78rem;padding:6px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;}
+    .topbar a{color:var(--gold);text-decoration:none;}
+    .topbar .sso-link a{background:var(--saffron);color:#fff;padding:4px 14px;border-radius:20px;font-weight:700;font-size:.82rem;}
+
+    header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 60%,var(--green) 100%);color:#fff;padding:18px 24px 14px;display:flex;align-items:center;gap:20px;box-shadow:0 4px 24px rgba(0,0,0,.22);flex-wrap:wrap;}
+    .logo-circle{width:72px;height:72px;border-radius:50%;overflow:hidden;box-shadow:0 4px 16px rgba(255,107,0,.4);flex-shrink:0;animation:pulse 2.5s ease-in-out infinite;}
+    .logo-circle img{width:100%;height:100%;object-fit:cover;}
+    @keyframes pulse{0%,100%{box-shadow:0 4px 16px rgba(255,107,0,.4)}50%{box-shadow:0 4px 32px rgba(255,107,0,.75)}}
+    .header-text h1{font-size:1.85rem;font-weight:800;}
+    .header-text h1 span{color:var(--gold);}
+    .header-text p{font-size:.9rem;opacity:.85;margin-top:3px;}
+    .header-right{margin-left:auto;display:flex;flex-direction:column;gap:8px;align-items:flex-end;}
+    .wa-btn{display:flex;align-items:center;gap:8px;background:#25D366;color:#fff;padding:10px 20px;border-radius:30px;text-decoration:none;font-weight:700;font-size:.92rem;box-shadow:0 3px 12px rgba(37,211,102,.4);transition:transform .2s;}
+    .wa-btn:hover{transform:translateY(-2px);}
+
+    .tricolor{height:6px;background:linear-gradient(90deg,#FF6B00 33%,#fff 33% 66%,#00843D 66%);}
+
+    nav{background:var(--saffron);display:flex;flex-wrap:wrap;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.15);}
+    nav a{color:#fff;text-decoration:none;padding:12px 20px;font-weight:700;font-size:.88rem;transition:background .2s;display:flex;align-items:center;gap:6px;}
+    nav a:hover,nav a.active{background:rgba(0,0,0,.15);}
+    nav a.home-link{background:var(--navy);}
+    nav a.home-link:hover{background:var(--navy-light);}
+
+    .page-hero{background:linear-gradient(135deg,var(--navy),var(--navy-light));color:#fff;text-align:center;padding:50px 20px;position:relative;overflow:hidden;}
+    .page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(255,107,0,.2),transparent 60%),radial-gradient(ellipse at 70% 50%,rgba(0,132,61,.2),transparent 60%);}
+    .page-hero h2{font-size:2.2rem;font-weight:800;position:relative;}
+    .page-hero p{opacity:.85;margin-top:8px;font-size:1rem;position:relative;}
+
+    .section{padding:50px 20px;}
+    .section-title{text-align:center;margin-bottom:36px;}
+    .section-title h2{font-size:1.65rem;font-weight:800;color:var(--navy);display:inline-block;}
+    .section-title h2::after{content:'';display:block;width:60px;height:4px;background:var(--saffron);border-radius:2px;margin:8px auto 0;}
+    .section-title p{color:var(--text-light);margin-top:10px;font-size:.95rem;}
+
+    /* OWNER CARD */
+    .owner-section{background:var(--gray);}
+    .owner-card{max-width:900px;margin:0 auto;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.1);display:grid;grid-template-columns:280px 1fr;}
+    .owner-left{background:linear-gradient(160deg,var(--navy),var(--green));padding:40px 30px;display:flex;flex-direction:column;align-items:center;gap:16px;color:#fff;text-align:center;}
+    /* DYNAMIC PHOTO BOX */
+    .owner-photo-box{width:160px;height:160px;border-radius:50%;border:4px solid var(--gold);overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.3);background:#1A3A7A;display:flex;align-items:center;justify-content:center;}
+    .owner-photo-box img{width:100%;height:100%;object-fit:cover;}
+    .owner-name{font-size:1.4rem;font-weight:800;}
+    .owner-title{font-size:.85rem;opacity:.8;}
+    .owner-badges{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:8px;}
+    .badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:6px 12px;font-size:.78rem;display:flex;align-items:center;gap:8px;}
+    .owner-right{padding:36px 32px;}
+    .owner-right h3{color:var(--navy);font-size:1.2rem;font-weight:800;margin-bottom:16px;}
+    .qual-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;}
+    .qual-item{background:var(--gray);border-radius:10px;padding:12px 14px;border-left:4px solid var(--saffron);}
+    .qual-item h4{font-size:.88rem;font-weight:700;color:var(--navy);}
+    .qual-item p{font-size:.76rem;color:var(--text-light);margin-top:2px;}
+    .exp-bar-section{margin-bottom:16px;}
+    .exp-label{font-size:.85rem;color:var(--text-light);margin-bottom:6px;display:flex;justify-content:space-between;}
+    .exp-bar{background:#eee;border-radius:20px;height:8px;overflow:hidden;}
+    .exp-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--saffron),var(--gold));animation:fillBar 1.5s ease-out forwards;}
+    @keyframes fillBar{from{width:0}}
+    .about-text{font-size:.9rem;color:var(--text-light);line-height:1.8;margin-top:14px;}
+
+    /* EMITRA INFO */
+    .emitra-info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;max-width:1000px;margin:0 auto;}
+    .emitra-info-card{background:#fff;border-radius:16px;padding:24px 20px;box-shadow:0 3px 16px rgba(0,0,0,.07);border-top:4px solid var(--saffron);}
+    .emitra-info-card:nth-child(2){border-top-color:var(--green);}
+    .emitra-info-card:nth-child(3){border-top-color:var(--navy);}
+    .emitra-info-card h3{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+    .emitra-info-card p{font-size:.85rem;color:var(--text-light);line-height:1.8;}
+
+    /* CONTACT */
+    .contact-section{background:var(--gray);}
+    .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:900px;margin:0 auto 36px;}
+    .contact-card{background:#fff;border-radius:14px;padding:24px 20px;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.07);transition:transform .3s;}
+    .contact-card:hover{transform:translateY(-4px);}
+    .contact-icon{font-size:2.4rem;margin-bottom:10px;}
+    .contact-card h4{font-size:.95rem;font-weight:700;color:var(--navy);margin-bottom:6px;}
+    .contact-card a,.contact-card p{font-size:.88rem;color:var(--text-light);text-decoration:none;display:block;}
+    .contact-card a:hover{color:var(--saffron);}
+    .wa-contact-btn{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;padding:8px 20px;border-radius:24px;text-decoration:none;font-weight:700;font-size:.85rem;margin-top:10px;transition:transform .2s;}
+    .wa-contact-btn:hover{transform:scale(1.05);}
+
+    /* MAP */
+    .map-section{padding:50px 20px;}
+    .map-wrap{max-width:900px;margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:0 6px 30px rgba(0,0,0,.12);}
+    .map-wrap iframe{width:100%;height:380px;border:none;display:block;}
+    .map-address{background:var(--navy);color:#fff;padding:18px 24px;display:flex;align-items:center;gap:12px;font-size:.9rem;flex-wrap:wrap;}
+    .map-address i{color:var(--gold);font-size:1.2rem;}
+
+    footer{background:var(--navy);color:rgba(255,255,255,.8);padding:36px 24px 20px;text-align:center;}
+    .footer-bottom{font-size:.78rem;color:rgba(255,255,255,.45);}
+    .dev-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(245,197,24,.12);border:1px solid rgba(245,197,24,.3);padding:4px 14px;border-radius:20px;color:var(--gold);font-size:.8rem;margin-top:10px;}
+
+    .wa-float{position:fixed;bottom:24px;right:24px;z-index:999;width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.8rem;box-shadow:0 4px 20px rgba(37,211,102,.5);text-decoration:none;animation:waFloat 3s ease-in-out infinite;}
+    @keyframes waFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+    @media(max-width:650px){
+      .owner-card{grid-template-columns:1fr;} .owner-left{padding:30px 20px;} .qual-grid{grid-template-columns:1fr;} .header-text h1{font-size:1.3rem;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>📍 Karnal Sahab Ki Haveli, Udai Mandir, Jodhpur &nbsp;|&nbsp; 📞 8890090933</span>
+  <span class="sso-link">🔐 <a href="https://sso.rajasthan.gov.in" target="_blank">SSO Login</a></span>
+</div>
+
+<header>
+  <div class="logo-circle"><img src="images/logo.png" alt="Logo"/></div>
+  <div class="header-text">
+    <h1>Aarish <span>eMitra</span> &amp; Computer Services</h1>
+    <p>राजस्थान सरकार अधिकृत eMitra सेवा केंद्र | Udai Mandir, Jodhpur</p>
+  </div>
+  <div class="header-right">
+    <a class="wa-btn" href="https://wa.me/918890090933?text=Hello%20Aarish%20eMitra%20apki%20seva%20chahiye" target="_blank">
+      <i class="fab fa-whatsapp"></i> WhatsApp करें
+    </a>
+  </div>
+</header>
+<div class="tricolor"></div>
+
+<nav>
+  <a href="index.html" class="home-link"><i class="fas fa-home"></i> Home</a>
+  <a href="index.html#services"><i class="fas fa-th-large"></i> सेवाएं</a>
+  <a href="index.html#schemes"><i class="fas fa-file-alt"></i> योजनाएं</a>
+  <a href="#contact" class="active"><i class="fas fa-phone"></i> Contact</a>
+  <a href="#owner"><i class="fas fa-user"></i> About</a>
+</nav>
+
+<div class="page-hero">
+  <h2>🏢 About Aarish eMitra</h2>
+  <p>हमारे बारे में जानें — हमारी टीम, सेवाएं और पता</p>
+</div>
+
+<!-- EMITRA ABOUT -->
+<section class="section" id="emitra-about">
+  <div class="section-title">
+    <h2>🖥️ eMitra के बारे में</h2>
+    <p>राजस्थान सरकार की जन सेवा योजना</p>
+  </div>
+  <div class="emitra-info-grid">
+    <div class="emitra-info-card">
+      <h3>🏛️ eMitra क्या है?</h3>
+      <p>eMitra राजस्थान सरकार की एकीकृत सेवा वितरण प्रणाली है। इसके माध्यम से आम नागरिक सरकारी विभागों की 400+ सेवाएं एक ही केंद्र पर प्राप्त कर सकते हैं। यह G2C की सबसे सफल योजना है।</p>
+    </div>
+    <div class="emitra-info-card">
+      <h3>✅ हम क्यों चुनें?</h3>
+      <p>Aarish eMitra एक सरकारी अधिकृत केंद्र है। 5+ वर्षों से Jodhpur क्षेत्र में सेवाएं। अनुभवी स्टाफ, तेज सेवा, उचित शुल्क और पारदर्शिता हमारी पहचान है।</p>
+    </div>
+    <div class="emitra-info-card">
+      <h3>🕐 समय एवं शुल्क</h3>
+      <p><strong>सोम–शनि:</strong> 9 AM – 7 PM<br/><strong>रविवार:</strong> 10 AM – 2 PM<br/><strong>शुल्क:</strong> सरकारी निर्धारित दर<br/><strong>संपर्क:</strong> 8890090933</p>
+    </div>
+  </div>
+</section>
+
+<!-- OWNER -->
+<section class="section owner-section" id="owner">
+  <div class="section-title">
+    <h2>👤 Ruwed Khan</h2>
+    <p>केंद्र संचालक एवं कंप्यूटर प्रशिक्षक</p>
+  </div>
+  <div class="owner-card">
+    <div class="owner-left">
+      <!-- Dynamic photo box — owner image placeholder -->
+      <div class="owner-photo-box">
+        <img src="images/owner_placeholder.png" alt="Ruwed Khan Photo — यहाँ फोटो लगाएं"/>
+      </div>
+      <div class="owner-name">Ruwed Khan</div>
+      <div class="owner-title">Computer Instructor &amp; eMitra Operator</div>
+      <div class="owner-badges">
+        <div class="badge">🎓 BCA · MCA · PGDCA</div>
+        <div class="badge">🏅 RSCIT Certified</div>
+        <div class="badge">🏫 NIELIT Faculty, Chandigarh</div>
+        <div class="badge">⏳ 5+ Years Experience</div>
+      </div>
+    </div>
+    <div class="owner-right">
+      <h3>शैक्षणिक योग्यताएं</h3>
+      <div class="qual-grid">
+        <div class="qual-item"><h4>🎓 BCA</h4><p>Bachelor of Computer Applications</p></div>
+        <div class="qual-item"><h4>🎓 MCA</h4><p>Master of Computer Applications</p></div>
+        <div class="qual-item"><h4>📜 PGDCA</h4><p>Post Graduate Diploma in Computer Applications</p></div>
+        <div class="qual-item"><h4>🏅 RSCIT</h4><p>Rajasthan State Certificate in IT (VMOU)</p></div>
+      </div>
+      <div class="exp-bar-section">
+        <div class="exp-label"><span>eMitra Operations</span><span>95%</span></div>
+        <div class="exp-bar"><div class="exp-fill" style="width:95%"></div></div>
+      </div>
+      <div class="exp-bar-section">
+        <div class="exp-label"><span>Computer Training / Teaching</span><span>90%</span></div>
+        <div class="exp-bar"><div class="exp-fill" style="width:90%"></div></div>
+      </div>
+      <div class="exp-bar-section">
+        <div class="exp-label"><span>Government Schemes Knowledge</span><span>88%</span></div>
+        <div class="exp-bar"><div class="exp-fill" style="width:88%"></div></div>
+      </div>
+      <p class="about-text">Ruwed Khan एक अनुभवी कंप्यूटर प्रशिक्षक हैं जो <strong>5+ वर्षों</strong> से कंप्यूटर शिक्षा एवं eMitra सेवाओं में कार्यरत हैं। वे NIELIT Chandigarh के Faculty Member हैं और सैकड़ों विद्यार्थियों को CCC, RSCIT, Tally जैसे कोर्स कराए हैं। उनका लक्ष्य आम नागरिकों तक डिजिटल सेवाएं आसानी से पहुँचाना है।</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+  <div class="section-title">
+    <h2>📞 संपर्क करें</h2>
+    <p>हम हमेशा आपकी सेवा के लिए तैयार हैं</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="contact-icon">📱</div>
+      <h4>Mobile / WhatsApp</h4>
+      <a href="tel:8890090933">8890090933</a>
+      <a class="wa-contact-btn" href="https://wa.me/918890090933?text=Hello%20Aarish%20eMitra%20apki%20seva%20chahiye" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">📍</div>
+      <h4>पता (Address)</h4>
+      <p>Karnal Sahab Ki Haveli,</p>
+      <p>Udai Mandir Road, Jodhpur</p>
+      <p>Rajasthan — 342001</p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">🕐</div>
+      <h4>खुलने का समय</h4>
+      <p>सोम–शनि: 9:00 AM – 7:00 PM</p>
+      <p>रविवार: 10:00 AM – 2:00 PM</p>
+      <p style="color:var(--green);font-weight:700;margin-top:6px">✅ अभी खुला है</p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">🔐</div>
+      <h4>SSO Login</h4>
+      <p>eMitra सेवाओं के लिए</p>
+      <a href="https://sso.rajasthan.gov.in" target="_blank" style="color:var(--saffron);font-weight:700;margin-top:8px;display:inline-block;">→ SSO Login करें</a>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="map-section">
+  <div class="section-title">
+    <h2>🗺️ हमारा स्थान — Jodhpur</h2>
+    <p>Karnal Sahab Ki Haveli, Udai Mandir, Jodhpur</p>
+  </div>
+  <div class="map-wrap">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3578.0!2d73.0243!3d26.2389!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39418c4de5a3f3f3%3A0x0!2sUdai+Mandir%2C+Jodhpur%2C+Rajasthan!5e0!3m2!1sen!2sin!4v1" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="map-address">
+      <i class="fas fa-map-marker-alt"></i>
+      <span><strong>Aarish eMitra &amp; Computer Services</strong> — Karnal Sahab Ki Haveli, Udai Mandir Road, Jodhpur, Rajasthan 342001</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-bottom">
+    <p>© 2024 Aarish eMitra &amp; Computer Services | Jodhpur, Rajasthan</p>
+    <br/><p>संचालक: Ruwed Khan | Faculty — NIELIT Chandigarh</p>
+    <div class="dev-badge">💻 Developed by: Ruwed Khan | BCA · MCA · PGDCA · RSCIT</div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/918890090933?text=Hello%20Aarish%20eMitra%20apki%20seva%20chahiye" target="_blank"><i class="fab fa-whatsapp"></i></a>
+</body>
+</html>
